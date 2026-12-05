@@ -251,19 +251,28 @@
 
       <p>
         Email:
-        <span id="contact-email">Please enable Javascript to view</span>
+        <span id="contact-email" aria-live="polite">sthad.bhousueu@</span>
+        <button type="button" id="unscramble-email" class="button" style="font: inherit; font-weight: 600; background: none; border: 0; padding: 0; margin-left: 0.5em; cursor: pointer; text-decoration: underline;" hidden>Unscramble</button>
+        <noscript> (Enable JavaScript to unscramble.)</noscript>
         <script>
           (() => {
             const scrambled = "sthad.bhousueu@";
             const positions = [6,4,2,0,13,11,9,7,5,3,1,14,12,10,8];
-            const decoded = [];
-            positions.forEach((position, i) => { decoded[position] = scrambled[i]; });
-            const address = decoded.join("");
-            const link = document.createElement("a");
-            link.className = "button";
-            link.href = "mailto:" + address;
-            link.textContent = address;
-            document.getElementById("contact-email").replaceWith(link);
+            const display = document.getElementById("contact-email");
+            const button = document.getElementById("unscramble-email");
+            button.addEventListener("click", () => {
+              const decoded = [];
+              positions.forEach((position, i) => { decoded[position] = scrambled[i]; });
+              const address = decoded.join("");
+              const link = document.createElement("a");
+              link.className = "button";
+              link.href = "mailto:" + address;
+              link.textContent = address;
+              display.replaceChildren(link);
+              button.hidden = true;
+              link.focus();
+            }, { once: true });
+            button.hidden = false;
           })();
         </script>
       </p>
