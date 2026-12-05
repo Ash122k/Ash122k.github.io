@@ -251,9 +251,21 @@
 
       <p>
         Email:
-        <a class="button" href="mailto:ashutosh@bu.edu">
-          ashutosh@bu.edu
-        </a>
+        <span id="contact-email">Please enable Javascript to view</span>
+        <script>
+          (() => {
+            const scrambled = "sthad.bhousueu@";
+            const positions = [6,4,2,0,13,11,9,7,5,3,1,14,12,10,8];
+            const decoded = [];
+            positions.forEach((position, i) => { decoded[position] = scrambled[i]; });
+            const address = decoded.join("");
+            const link = document.createElement("a");
+            link.className = "button";
+            link.href = "mailto:" + address;
+            link.textContent = address;
+            document.getElementById("contact-email").replaceWith(link);
+          })();
+        </script>
       </p>
 
       <p>
