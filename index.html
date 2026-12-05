@@ -251,18 +251,28 @@
 
       <p>
         Email:
-        <span id="contact-email" aria-live="polite">sthad.bhousueu@</span>
+        <span id="contact-email" aria-live="polite">[Email hidden]</span>
         <button type="button" id="unscramble-email" class="button" style="font: inherit; font-weight: 600; background: none; border: 0; padding: 0; margin-left: 0.5em; cursor: pointer; text-decoration: underline;" hidden>Unscramble</button>
         <noscript> (Enable JavaScript to unscramble.)</noscript>
         <script>
           (() => {
-            const scrambled = "sthad.bhousueu@";
+            const encoded = "sthad.bhousueu@";
             const positions = [6,4,2,0,13,11,9,7,5,3,1,14,12,10,8];
             const display = document.getElementById("contact-email");
             const button = document.getElementById("unscramble-email");
+            const chars = Array.from(encoded);
+            let shuffled;
+            do {
+              shuffled = chars.slice();
+              for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+              }
+            } while (shuffled.join("") === encoded || shuffled[0] === "@" || shuffled[shuffled.length - 1] === "@");
+            display.textContent = shuffled.join("");
             button.addEventListener("click", () => {
               const decoded = [];
-              positions.forEach((position, i) => { decoded[position] = scrambled[i]; });
+              positions.forEach((position, i) => { decoded[position] = encoded[i]; });
               const address = decoded.join("");
               const link = document.createElement("a");
               link.className = "button";
